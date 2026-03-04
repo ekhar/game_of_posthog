@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game of PostHog</title>
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>GAME OF POSTHOG</h1>
+      <div id="controls"></div>
+    </header>
+
+    <main>
+      <div id="grid-container">
+        <canvas id="grid-canvas"></canvas>
+      </div>
+      <div id="right-panel">
+        <div id="right-tabs">
+          <button class="right-tab active" data-tab="about">About</button>
+          <button class="right-tab" data-tab="feed">Live Feed</button>
+        </div>
+        <div id="about-panel" class="right-panel-content">
+          <div id="about-content">
+            <h3>What is this?</h3>
+            <p><strong>Conway's Game of Life</strong> meets <strong>PostHog analytics</strong>. Each cell is a simulated user with a realistic profile &mdash; when cells are born, live, and die, real analytics events flow into PostHog.</p>
+
+            <h3>How it maps</h3>
+            <table>
+              <tr><td class="color-signup">Born</td><td><code>user_signed_up</code> + <code>$pageview</code></td></tr>
+              <tr><td class="color-active">Alive</td><td><code>feature_used</code> + <code>$feature_flag_called</code></td></tr>
+              <tr><td class="color-error">Error</td><td><code>$exception</code> (random failures)</td></tr>
+              <tr><td class="color-churn">Died</td><td><code>user_churned</code></td></tr>
+              <tr><td class="color-survey">Survey</td><td><code>survey sent</code> (exit feedback)</td></tr>
+            </table>
+
+            <h3>What to look at</h3>
+            <p>Hit <strong>Play</strong>, then check the dashboard tabs below &mdash; trends, funnels, errors, and more update live from the simulation data. Each session is isolated by a unique <code>grid_id</code>.</p>
+
+            <h3>Patterns</h3>
+            <p><strong>Acorn</strong> &mdash; 7 cells that explode into thousands of generations. <strong>Gosper Gun</strong> &mdash; infinite growth, streams of gliders. <strong>Diehard</strong> &mdash; dies after exactly 130 generations.</p>
+
+            <p class="built-with">Built with Vite + Canvas + PostHog <code>/batch/</code> API</p>
+          </div>
+        </div>
+        <div id="feed-panel" class="right-panel-content" style="display:none">
+          <div id="feed"></div>
+        </div>
+      </div>
+    </main>
+
+    <div id="budget-bar">
+      <span id="budget-text">Budget: 0 / 100,000 events</span>
+      <span id="capture-rate-text">Capturing every 10 gen</span>
+    </div>
+
+    <div id="dashboard-section">
+      <div id="dashboard-tabs"></div>
+      <div id="dashboard-frame-container">
+        <div id="dashboard-placeholder">
+          Select a tab above to load a PostHog dashboard.
+          <br /><br />
+          Dashboards show live analytics from the simulation events.
+        </div>
+        <iframe id="dashboard-iframe" style="display:none"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.ts"></script>
+</body>
+</html>

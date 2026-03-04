@@ -1,0 +1,7 @@
+{
+  "buildCommand": "npx vite build --emptyOutDir",
+  "outputDirectory": "dist-web",
+  "rewrites": [
+    { "source": "/api/insights/:id", "destination": "/api/insights/[id]" }
+  ]
+}

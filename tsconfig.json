@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": "dist",
+    "types": ["bun-types"],
+    "paths": {
+      "@game/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "web/src", "web/env.d.ts"]
+}
